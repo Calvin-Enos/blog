@@ -1,3 +1,84 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* ------------------------------------------------------------------
+   Oat milk grid theme (guest / auth pages)
+   ------------------------------------------------------------------ */
+.font-display {
+    font-family: 'Fraunces', Georgia, serif;
+}
+
+.oat-grid {
+    background-color: #F3EDE2;
+    background-image:
+        linear-gradient(rgba(122, 98, 66, .14) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(122, 98, 66, .14) 1px, transparent 1px),
+        linear-gradient(rgba(122, 98, 66, .06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(122, 98, 66, .06) 1px, transparent 1px);
+    background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+    background-position: -1px -1px;
+}
+
+/* Restyle the shared Breeze components inside the auth card only,
+   so the rest of the app keeps its current look. */
+.oat-card label {
+    color: #7A6242;
+}
+
+.oat-card label.block {
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+}
+
+.oat-card input[type="text"],
+.oat-card input[type="email"],
+.oat-card input[type="password"] {
+    border-color: #D6C7AE;
+    border-radius: .5rem;
+    background-color: #F7F2E9;
+    color: #3B2F25;
+    padding: .625rem 1rem;
+    box-shadow: none;
+}
+
+.oat-card input[type="text"]:focus,
+.oat-card input[type="email"]:focus,
+.oat-card input[type="password"]:focus {
+    border-color: #7A6242;
+    background-color: #fff;
+    --tw-ring-color: rgba(122, 98, 66, .2);
+    box-shadow: 0 0 0 2px var(--tw-ring-color);
+}
+
+.oat-card input[type="checkbox"] {
+    border-color: #C9B89C;
+    background-color: #F7F2E9;
+    color: #7A6242;
+}
+
+.oat-card button[type="submit"] {
+    border-radius: 9999px;
+    background-color: #3B2F25;
+    color: #FBF8F2;
+}
+
+.oat-card button[type="submit"]:hover,
+.oat-card button[type="submit"]:focus {
+    background-color: #54443A;
+}
+
+.oat-card a:not([class*="text-["]) {
+    color: #8A7660;
+}
+
+.oat-card a:not([class*="text-["]):hover {
+    color: #3B2F25;
+}
+
+.oat-card p,
+.oat-card .text-gray-600 {
+    color: #6B5A47;
+}

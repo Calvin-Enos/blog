@@ -58,7 +58,16 @@ class User extends Authenticatable
         if ($this->image) {
             return Storage::url( $this->image);
         } 
-        
         return null;
     }
+
+    public function isFollowingBy(?User $user)
+    {
+        if (! $user) {
+            return false;
+        }
+
+        return $this->followers()->where('follower_id', $user->id)->exists();
+    }
+
 }

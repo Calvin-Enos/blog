@@ -14,20 +14,56 @@
                                 </div>
                             @endforelse
 
+                            <div class="mt-8">
+                                {{ $posts->links() }}
+                            </div>
                         </div>
                     </div>
-                    <div class="w-[320px] border-l px-8">
+                    <div x-data="{
+                        following: @js($isFollowing),
+                        followersCount: @js($user->followers_count),
+                        loading: false,
+                        error: null,
+                        follow() {
+                            if (this.loading) return;
+                            this.loading = true;
+                            this.error = null;
+
+                            axios.post(@js(route('follow', $user)))
+                                .then(res => {
+                                    this.following = res.data.following;
+                                    this.followersCount = res.data.followersCount;
+                                })
+                                .catch(error => {
+                                    const status = error.response?.status;
+                                    if (status === 401 || status === 419) {
+                                        window.location.href = @js(route('login'));
+                                        return;
+                                    }
+                                    this.error = 'Something went wrong. Please try again.';
+                                })
+                                .finally(() => this.loading = false);
+                        }
+                    }" class="w-[320px] border-l px-8">
                         <x-user-avatar :user="$user" size="w-24 h-24" />
                         <h3>{{ $user->name }}</h3>
-                        <p class="text-gray-500">{{ $user->followers()->count() }} followers</p>
+                        <p class="text-gray-500">
+                            <span x-text="followersCount">{{ $user->followers_count }}</span> followers
+                        </p>
                         <p>
                             {{ $user->bio }}
                         </p>
-                        <div class="mt-4">
-                            <button class="bg-emerald-600 rounded-full px-4 py-2 text-white">
-                                Follow
-                            </button>
-                        </div>
+                        @if ($canFollow)
+                            <div class="mt-4">
+                                <button @click="follow()" type="button" :disabled="loading"
+                                    class="rounded-full px-4 py-2 text-white font-medium shadow-sm transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                                    :class="following ? 'bg-red-600 hover:bg-red-700' : 'bg-emerald-600 hover:bg-emerald-700'"
+                                    x-text="following ? 'Unfollow' : 'Follow'">
+                                    {{ $isFollowing ? 'Unfollow' : 'Follow' }}
+                                </button>
+                                <p x-show="error" x-text="error" x-cloak class="mt-2 text-sm text-red-600"></p>
+                            </div>
+                        @endif
                     </div>
                 </div>
             </div>
